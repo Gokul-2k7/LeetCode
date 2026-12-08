@@ -19,7 +19,8 @@ public:
         }
         int i=0;
         int min_size=INT_MAX;
-        for(int j=0;j<v.size();j++)
+        int j=0;
+        for(;j<v.size();j++)
         {
             d[v[j].second] +=1;
             while(d.size()==nums.size())
