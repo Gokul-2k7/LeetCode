@@ -9,11 +9,22 @@
 class Solution {
 public:
     ListNode *detectCycle(ListNode *head) {
-        unordered_map<ListNode*,int> map;
-        while(head!=NULL && !map.contains(head))
-        {    map[head]++;
-            head=head->next;
+        ListNode* slow=head;
+        ListNode* fast=head;
+        do
+        {
+            if(fast==NULL || fast->next==nullptr)
+                return NULL;
+            fast=fast->next->next;
+            slow=slow->next;
+        }while(fast!=slow);
+        slow=head;
+        while(fast!=slow)
+        {
+            fast=fast->next;
+            slow=slow->next;
         }
-        return head; 
+        return fast;
+
     }
 };
